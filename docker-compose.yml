@@ -1,0 +1,17 @@
+services:
+  mtproto-proxy:
+    build:
+      context: .
+      args:
+        MTPROTO_REPO_URL: ${MTPROTO_REPO_URL:-https://github.com/TelegramMessenger/MTProxy}
+    container_name: mtproto-proxy
+    restart: unless-stopped
+    ports:
+      - "${PROXY_PORT:-8443}:8889/tcp"
+      - "${PROXY_PORT:-8443}:8889/udp"
+    volumes:
+      - ./volumes/stats:/srv/MTProxy/stats
+    environment:
+      - SECRET=${SECRET:?SECRET is required}
+      - WORKERS=${WORKERS:-1}
+      - IP=${IP:-}
